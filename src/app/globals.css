@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #2e2e2e;
+  --brand-orange: #ff671f;
+  --brand-accent: #ff5e00;
+  --hero-black: #000000;
+  --muted-body: #2e2e2e;
+  --radius-lg: 4rem;
+}
+
+@layer base {
+  * {
+    @apply border-neutral-200;
+  }
+  body {
+    @apply bg-white text-[#2e2e2e] antialiased;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes hero-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translateX(-50%) scale(1.05);
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+.animate-hero-glow {
+  animation: hero-glow 8s ease-in-out infinite;
+}
+
+@keyframes ember {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    opacity: 0.85;
+    transform: translate(6px, -14px) scale(1.2);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translate(-4px, -28px) scale(0.9);
+  }
+  75% {
+    opacity: 0.7;
+    transform: translate(8px, -10px) scale(1.1);
+  }
+}
+
+.animate-ember {
+  animation: ember 6s ease-in-out infinite;
+}
+
+.shadow-glow-cta {
+  box-shadow:
+    0 0 0 1px rgba(255, 120, 40, 0.35),
+    0 12px 48px rgba(255, 94, 0, 0.5),
+    0 0 80px rgba(255, 94, 0, 0.25);
+}
+
+.shadow-glow-card {
+  box-shadow:
+    0 0 0 1px rgba(255, 94, 0, 0.45),
+    0 0 32px rgba(255, 94, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.shadow-glow-logo {
+  box-shadow:
+    0 0 0 1px rgba(255, 94, 0, 0.5),
+    0 0 24px rgba(255, 94, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-soft,
+  .animate-hero-glow,
+  .animate-ember {
+    animation: none;
+  }
+}
